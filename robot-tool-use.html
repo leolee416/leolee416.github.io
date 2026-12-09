@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore robot tool-use trajectories through synchronized camera views, tool calls, and observation frames. By Zhenjiang Li." />
+  <meta property="og:title" content="Robot tool use in simulation · Zhenjiang Li" />
+  <meta property="og:description" content="Follow robot actions and observations through synchronized video and tool-call traces." />
+  <meta property="og:type" content="website" />
+  <title>Robot tool use in simulation · Zhenjiang Li</title>
+  <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;650;700&amp;display=swap" />
+  <link rel="stylesheet" href="style.css?v=work-figures" />
+  <link rel="stylesheet" href="replays.css?v=standalone" />
+  <link rel="stylesheet" href="robot-tool-use.css" />
+  <script defer src="assets/replays/b1k-traces.js?v=three-cameras"></script>
+  <script defer src="route.js?v=recorded-6"></script>
+  <script defer src="replays.js?v=standalone"></script>
+</head>
+<body class="trajectory-page">
+  <a class="skip-link" href="#main">Skip to trajectories</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="identity" href="./"><span class="name-mark" lang="zh" aria-hidden="true">黎</span>Zhenjiang Li</a>
+      <nav aria-label="Main navigation"><a href="./#notes">← Research notes</a></nav>
+    </header>
+    <main id="main">
+      <header class="trajectory-intro">
+        <p class="affiliation">Embodied System 2 · Robot Use Agent</p>
+        <h1>Robot tool use in simulation</h1>
+        <p>Follow how camera observations and tool results connect to the next action. Step through a trajectory, inspect the original captures, or play the execution alongside its tool calls.</p>
+      </header>
+              <section class="replays" id="demos" aria-labelledby="replay-case-title">
+                <div class="replay-case-heading">
+                  <h2 id="replay-case-title">Mount a camera on a tripod</h2>
+                  <details id="case-picker" open>
+                    <summary>More cases <span aria-hidden="true">+</span></summary>
+                    <div class="replay-choices" aria-label="Choose a replay" role="group">
+                      <button type="button" data-demo="camera" aria-pressed="true">Mount a camera</button>
+                      <button type="button" data-demo="radio" aria-pressed="false">Radio · short demo</button>
+                      <button type="button" data-demo="modem" aria-pressed="false">Install a modem</button>
+                      <button type="button" data-demo="vacuum" aria-pressed="false">Vacuum the floor</button>
+                      <button type="button" data-demo="route" aria-pressed="false">Code as Policy</button>
+                      <button type="button" data-demo="stop" aria-pressed="false">When to stop?</button>
+                    </div>
+                    <div id="episode-choices" role="group" aria-label="Choose a task episode"></div>
+                    <noscript><p><a href="assets/replays/00000020/multiview.mp4">Turn on the radio</a> · <a href="assets/replays/00770030/multiview.mp4">Install a modem</a> · <a href="assets/replays/00691010/multiview.mp4">Vacuum the floor</a> · <a href="assets/replays/route.mp4">Code as Policy</a> · <a href="assets/replays/stop.mp4">When to stop?</a></p></noscript>
+                  </details>
+                </div>
+                <div class="replay-grid">
+                  <div class="replay-visual">
+                    <div class="film-surface triview">
+                      <video id="replay-film" controls muted playsinline preload="metadata"
+                        aria-label="Mount a camera on a tripod, tool execution"
+                        poster="assets/replays/00352270/captures/capture_1d75768edb8f17f8_head.jpg"></video>
+                      <div id="capture-views" hidden>
+                        <img id="capture-main" alt="" />
+                        <div id="capture-cameras" aria-label="Other views from this capture" role="group"></div>
+                      </div>
+                      <div class="image-effects" aria-hidden="true">
+                        <div class="shutter"></div><div class="sample-points"></div>
+                        <div class="focus-point"><i></i></div><span class="effect-label"></span>
+                      </div>
+                    </div>
+                    <div class="film-controls" hidden>
+                      <button type="button" id="film-toggle" aria-label="Play replay">Play</button>
+                      <input type="range" id="film-seek" aria-label="Replay position" min="0" max="1" step="0.05" value="0" disabled />
+                    </div>
+                  </div>
+                  <div class="replay-console" aria-label="Synchronized call blocks">
+                    <div class="console-bar"><span id="trace-label">B1K / 00352270</span><span id="trace-clock">00:00</span></div>
+                    <div class="deck-window"><div class="call-stack"></div></div>
+                    <div class="deck-controls">
+                      <button id="prev-call" type="button" aria-label="Previous block">←</button>
+                      <select id="inspect-call" aria-label="Jump to a call block"></select>
+                      <button id="next-call" type="button" aria-label="Next block">→</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="replay-settings">
+                  <button type="button" id="next-observation">Next observation →</button>
+                  <label>Speed <select id="replay-speed" aria-label="Playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
+                </div>
+                <div class="replay-chapters" role="group" aria-label="Jump to a replay chapter"></div>
+                <p class="replay-caption" id="replay-caption">BEHAVIOR-1K · Tool execution in simulation with assisted grasp.</p>
+                <p class="replay-files" hidden><a id="continuous-film" target="_blank" rel="noopener">Watch continuous video ↗</a> <a id="recorded-trace" download>Download tool trace (.jsonl)</a></p>
+                <noscript><p><a href="assets/replays/00352270/multiview.mp4">Watch the three-camera installation video</a></p></noscript>
+              </section>
+
+    </main>
+    <footer><a href="./">Zhenjiang Li · Personal website</a></footer>
+  </div>
+</body>
+</html>

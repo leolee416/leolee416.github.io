@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Zhenjiang Li revisits his 2025 experiments in embodied evaluation, spatial reasoning, and cross-task transfer with Qwen2.5-VL-7B." />
+    <title>What transferred from spatial training? · Zhenjiang Li</title>
+    <link rel="icon" href="../assets/avatar.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="article.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;550;600;650;700&amp;display=swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to article</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="identity" href="../"><span class="name-mark" lang="zh" aria-hidden="true">黎</span>Zhenjiang Li</a>
+        <nav aria-label="Main navigation"><a href="../#notes">← Research notes</a></nav>
+      </header>
+      <main id="main">
+        <article class="field-notes">
+          <header>
+            <p class="byline">Zhenjiang Li · Notes from my 2025 internship at XPENG Robotics</p>
+            <h1>What transferred from spatial training?</h1>
+            <p class="lead">In July 2025, I posted two Qwen2.5-VL-7B baseline scores in our team chat. The model scored 34.57 on MindCube and 45 on ShareRobot planning. A later checkpoint scored 78.19 and 29, respectively. If I were choosing a model for a robot that had to make a plan, which one would I take?</p>
+          </header>
+
+          <h2>Building a baseline I could return to</h2>
+          <p>During my first internship at XPENG Robotics, I brought navigation, robot question answering, and task planning into a shared VLMEvalKit workflow. My tracker listed 15 evaluation configurations. RoboVQA alone accounted for two of them. I could run a 100-example subset for a quick check, then use all 1,921 validation examples for a fuller evaluation. Writing the split beside each score let me return to a result weeks later and know what I had measured.</p>
+          <p>Each task also needed its own definition of a good answer. On ShareRobot, predicting an area a robot could interact with meant comparing bounding boxes. Predicting a trajectory meant comparing ordered points. Describing a plan meant judging text. For RoboVQA, I used a language-model judge to review answers with low word overlap against the reference. A paraphrase could describe the same action and still earn a low BLEU score.</p>
+
+          <h2>Three checkpoints, three different rankings</h2>
+          <p>MindCube asks a model to work out where objects are relative to one another across camera views. I used supervised fine-tuning to test how far that skill transferred. One run used 10% of the MindCube RawQA data. Another mixed MindCube and WeThink examples. The four rows below are the ones with scores for all three models in my comparison.</p>
+          <div class="score-table">
+            <table>
+              <caption>Qwen2.5-VL-7B · Recorded evaluation scores, higher is better on each row</caption>
+              <thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">10% RawQA</th><th scope="col">MindCube + WeThink</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">MindCube</th><td>34.57</td><td>53.24</td><td><strong>78.19</strong></td></tr>
+                <tr><th scope="row">ShareRobot planning</th><td><strong>45</strong></td><td>36</td><td>29</td></tr>
+                <tr><th scope="row">R2R_gt</th><td>50.76</td><td><strong>61.12</strong></td><td>50.97</td></tr>
+                <tr><th scope="row">ERQA</th><td>38.00</td><td><strong>38.50</strong></td><td>32.25</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>R2R_gt tests navigation decisions on recorded indoor views. The 10% run gained 10.36 points there. The mixed checkpoint finished just 0.21 points above baseline on the same task, even as its MindCube score reached 78.19. For offline navigation, I would choose the 10% checkpoint from these three. For ShareRobot planning, I would keep the base model.</p>
+          <p>My August table also had a full-RawQA run at 45.65 on MindCube, below the 10% run’s 53.24. The two training recipes differed. To isolate the effect of sample size, I would repeat the comparison with the same optimizer settings and number of updates.</p>
+
+          <h2>Checking the grader and the input</h2>
+          <p>In September, a colleague and I checked how much the grader itself could move a score. One question asked which of two dogs was larger. We gave the judge either “A” or “(A) The dog closer to the camera.” Both picked the reference answer. Across 100 repetitions of a four-item check with the original questions included, the judge averaged 57.75% agreement for bare letters and 77.25% for expanded answers. A change in answer format alone could move our result before we had changed the model at all.</p>
+          <p>Long visual inputs posed a separate problem. Loading media eagerly could exhaust host memory before training began. Passing file paths to the loader addressed that failure. A pair of 4K images could still consume roughly 31,000 visual tokens during training. I counted tokens after image processing and tested sequence parallelism with multi-image and video examples. In one matched comparison, ms-swift finished in about 8 hours 25 minutes and LLaMA-Factory in about 16 hours 53 minutes, with evaluation scores about a point apart. That comparison helped me choose a setup for the next run.</p>
+
+          <h2>The result I would keep on the dashboard</h2>
+          <p>If I repeated this work, I would plot the spatial score alongside an adjacent skill I hoped would benefit and a skill the robot already relied on. R2R_gt and ShareRobot planning filled those roles here. The next experiment I would run follows from the planning row. Can I recover those 16 points while keeping the gain on MindCube?</p>
+          <p class="source-note">Reconstructed from my 2025 embodied evaluation tracker, Qwen2.5-VL-7B experiment tables, long-input training notes, and our judge-model audit.</p>
+        </article>
+      </main>
+      <footer><a href="../#embodied-evaluation">← Embodied evaluation &amp; spatial learning</a></footer>
+    </div>
+  </body>
+</html>

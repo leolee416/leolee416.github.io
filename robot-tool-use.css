@@ -1,0 +1,17 @@
+.trajectory-page .page { max-width: 1260px; }
+.trajectory-intro { padding: 42px 0 30px; max-width: 850px; }
+.trajectory-intro h1 { display: block; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.04em; margin: 12px 0 18px; }
+.trajectory-intro > p:last-child { color: var(--text); max-width: 730px; font-size: 16px; }
+.trajectory-page .replay-case-heading h2 { font-size: 18px; line-height: 26px; padding-right: 100px; }
+.trajectory-page .replay-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.trajectory-page .replay-case-heading { margin-bottom: 18px; }
+.trajectory-page .deck-window { min-height: 360px; }
+.trajectory-page .card-code { font-size: 12px; }
+.trajectory-page .call-card[aria-current="step"] .card-code { font-size: 14px; }
+@media (max-width: 700px) {
+  .trajectory-page .replay-grid { grid-template-columns: 1fr; }
+  .trajectory-page .replay-console { border-left: 0; border-top: 1px solid var(--line); }
+  .trajectory-page .deck-window { height: 280px; min-height: 280px; }
+  .trajectory-page .site-header { gap: 16px; }
+  .trajectory-page nav { font-size: 12px; }
+}

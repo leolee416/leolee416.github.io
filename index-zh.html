@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="黎振江的个人主页。研究具身 System 2、Robot Use Agent（RUA）、多模态后训练与真机交互。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="黎振江 · 具身智能" />
+    <meta
+      property="og:description"
+      content="我研究模型如何通过工具操控机器人，再根据反馈决定下一步。这里记录了我的研究方向、项目和实验手札。"
+    />
+    <meta property="og:type" content="website" />
+    <title>黎振江 · 具身智能</title>
+    <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;450;500;550;600;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-CN" href="index-zh.html" />
+    <link rel="stylesheet" href="style.css?v=quiet-language" />
+    <script src="home.js?v=quiet-language" defer></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <div class="page">
+      <header class="site-header">
+        <div class="home-masthead">
+          <a class="identity" href="#main" aria-label="黎振江，返回首页">
+            <span class="name-mark" lang="zh" aria-hidden="true">黎</span>
+            <span>黎振江</span>
+          </a>
+          <p class="sidebar-field">机器人与机器学习</p>
+          <a class="home-language" href="index.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        </div>
+        <nav aria-label="主导航">
+          <a href="#main">关于我</a>
+          <a href="#research">研究方向</a>
+          <a href="#work">项目</a>
+          <a href="#notes">研究手札</a>
+          <a href="#background">教育经历</a>
+          <a href="cv.html" hreflang="en">英文简历 <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="sidebar-contact">
+          <a href="mailto:zhenjiang1.li@tum.de">邮箱 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leolee416">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="home-language" href="index.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        </div>
+      </header>
+      <main id="main">
+        <section class="intro" aria-labelledby="name">
+          <h1 id="name">
+            黎振江<span class="english-name" lang="en">Zhenjiang Li</span>
+          </h1>
+          <p class="affiliation">现就职于<strong>小鹏机器人</strong></p>
+          <p class="intro-title">
+            <span>我研究模型如何</span><em>通过工具操控机器人</em>，<br />再根据反馈决定下一步。
+          </p>
+          <div class="intro-copy">
+            <p>
+              机器人要拿桌上的杯子。走到哪里，该停下来伸手？这类问题让我开始关注具身 System 2 和 Robot Use Agent（RUA）。我想弄清楚，模型的推理能力、智能体的设计和机器人自身的物理条件，如何共同影响它在真实环境中的判断和行动。
+            </p>
+            <p>
+              我在慕尼黑工业大学学习机器人、控制与机器学习。起初，我做具身能力评测和空间推理训练，后来在闭环仿真中研究自动驾驶策略。现在，我在小鹏机器人参与 Capek 模型后训练和 HODAgent 的研发，负责 VLT 任务规划模块。任务失败时，我习惯回看执行过程。是模型还没学会，做决定时缺了关键信息，还是动作没有执行到位？
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:zhenjiang1.li@tum.de"
+              >邮箱 <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/leolee416"
+              >GitHub <span aria-hidden="true">↗</span></a
+            ><a href="cv.html" hreflang="en"
+              >英文简历 <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+
+        <section
+          class="section research"
+          id="research"
+          aria-labelledby="research-title"
+        >
+          <div class="section-heading">
+            <h2 id="research-title">研究方向</h2>
+          </div>
+          <div class="interests">
+            <article>
+              <h3>具身 System 2</h3>
+              <p>
+                模型能否理解物体之间的空间关系，判断当前的物理状态，预见动作的后果？我研究这些能力如何支撑多步规划，以及怎样用具身任务训练和评测它们。
+              </p>
+            </article>
+            <article>
+              <h3>Robot Use Agent <span class="muted">/ RUA</span></h3>
+              <p>
+                模型做决定时，怎样用好机器人的技能、记忆和执行反馈？我关注机器人能看到什么、能做到什么，以及当结果偏离预期时，模型如何据此调整计划。
+              </p>
+            </article>
+            <article>
+              <h3>从交互中学习</h3>
+              <p>
+                机器人每走一步，下一次看到的画面都会变。我用多模态后训练和强化学习研究模型如何从交互中学习，再通过闭环评测，检验哪些能力能迁移到真机上。
+              </p>
+            </article>
+          </div>
+          <aside class="research-values">
+            <span class="values-label">我看重什么</span>
+            <p>
+              我看重严谨的实验和可复现的结果。做完一项研究，我还想在真机上验证，<strong>机器人能完成哪些以前做不到的任务？</strong>
+            </p>
+          </aside>
+        </section>
+
+        <section class="section" id="work" aria-labelledby="work-title">
+          <div class="section-heading">
+            <h2 id="work-title">项目</h2>
+          </div>
+          <div class="work-list">
+            <article class="work-item">
+              <div class="work-meta">小鹏机器人<span>2026 年至今</span></div>
+              <div class="work-content">
+                <h3 id="vlt-planner">VLT Planner</h3>
+                <p class="work-subtitle">
+                  任务规划模块负责人 · 真机迭代
+                </p>
+                <p>
+                  我负责 VLT 的任务规划模块，让机器人根据用户指令、眼前的画面和上一轮执行结果，决定下一步调用哪项技能。我主要处理多步任务和执行途中的指令变更，也通过回放与真机测试定位现场问题。
+                </p>
+                <figure class="work-figure keynote-figure">
+                  <a href="assets/work/xpeng-ai-day-systems.jpg" target="_blank" rel="noopener" aria-label="查看发布会上的汽车与机器人架构原图">
+                    <img src="assets/work/xpeng-ai-day-systems.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="何小鹏并排展示汽车与机器人架构。机器人由 System 2 的 VLT 规划任务，System 1 导航和操作，System 0 控制全身。" />
+                  </a>
+                  <figcaption>右侧是机器人的分层架构。System 2 中的 VLT 负责任务规划，System 1 负责导航和操作，System 0 负责全身控制。 <a href="https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174">小鹏 AI 科技日 2026 ↗</a></figcaption>
+                </figure>
+                <details>
+                  <summary>
+                    一句指令背后的规划与评测 <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      “到了以后跟我握个手。”听到这句话，机器人要继续前往原来的目的地，记住稍后再握手，还得等到导航真正报告到达。我为此设计了任务处理逻辑，让规划器根据执行反馈决定继续、替换、取消或暂缓任务。
+                    </p>
+                    <p>
+                      在 117 个离线回放案例中，更新视觉输入并约束规划格式后，工具、参数和调用顺序都正确的案例从 87 个增加到 109 个（74.4% → 93.2%）。我也把真机上遇到的问题做成回归用例，例如机器人重复收到跟随指令后意外停下。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">小鹏机器人<span>2026 年至今</span></div>
+              <div class="work-content">
+                <h3 id="capek">Capek 0.5</h3>
+                <p class="work-subtitle">
+                  模型能力 · 后训练与能力融合
+                </p>
+                <p>
+                  一个动作有没有生效，整项任务完成到了哪一步？围绕物理状态验证，我构建训练数据，开展思维链监督微调（CoT SFT）和强化学习。我也参与模型权重合并和多教师在线策略蒸馏（MOPD），把各个专家模型的能力整合到同一个模型里。
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/capek-specialist-training.webp" target="_blank" rel="noopener" aria-label="查看 Capek 训练示意图原图">
+                    <img src="assets/work/capek-specialist-training.webp" width="1650" height="677" loading="lazy" decoding="async" alt="从基座模型分别训练空间推理、时序理解、动作指导和状态验证四个专家模型，再将它们合并为一个策略。" />
+                  </a>
+                  <figcaption>先用 TIES 合并四个专家模型的权重，再让四个专家模型通过在线策略蒸馏共同指导一个学生模型。</figcaption>
+                </figure>
+                <a class="paper-link" href="https://arxiv.org/abs/2608.06756">
+                  Capek 0.5 · arXiv <span aria-hidden="true">↗</span>
+                </a>
+                <details>
+                  <summary>
+                    训练与评测 <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      我从 BEHAVIOR-1K 的执行轨迹中构建监督信号，通过模型多次采样筛选训练样本，并为状态判断、任务进度和动作语义设计奖励。在包含 1,000 个样本的图像状态验证评测中，强化学习让 Qwen3.5-35B-A3B 的准确率从 66.10% 提升到 78.00%。
+                    </p>
+                    <p>
+                      在融合阶段，我对比了 TIES 权重合并与 MOPD。采用 MOPD 时，学生模型自己生成回答，各领域的教师模型提供监督。我们把融合后的模型和各个专家放在一起评测，检查哪些能力保留了下来，哪些有所损失。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">小鹏机器人<span>2026 年</span></div>
+              <div class="work-content">
+                <h3 id="hodagent">HODAgent</h3>
+                <p class="work-subtitle">
+                  System 2 架构 · 仿真与真机交互
+                </p>
+                <p>
+                  机器人还在执行上一步时，周围的环境可能已经变了。怎样让感知、记忆和规划保持一致？我参与了 HODAgent 的智能体架构与 Harness 设计，负责接入宇树 G1，让高层决策在仿真和真机上都能用到最新观测与动作反馈。
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/hodagent-architecture.webp" target="_blank" rel="noopener" aria-label="查看 HODAgent 架构原图">
+                    <img src="assets/work/hodagent-architecture.webp" width="1900" height="902" loading="lazy" decoding="async" alt="环境交互器、规划器与执行器处理文本、语音和机器人观测。三个模块共用分层记忆，可连接仿真环境或真机。" />
+                  </a>
+                  <figcaption>执行器还在完成当前动作时，规划器已经开始准备下一步。图引自 HODAgent 原稿图 3。</figcaption>
+                </figure>
+                <a class="paper-link" href="https://arxiv.org/abs/2608.17584">
+                  HODAgent · arXiv（已撤稿） <span aria-hidden="true">↗</span>
+                </a>
+                <details>
+                  <summary>
+                    系统架构与真机接入 <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      动作执行期间，系统会异步更新观测。规划下一步时，模型能同时看到当前画面、近期观测、动作历史和实际执行结果，随场景变化调整决策。
+                    </p>
+                    <p>
+                      我为 MuJoCo 和 G1 开发了一套共用接口，涵盖 RGB-D 观测、移动、转向、停止和状态反馈，并通过寻找与接近目标物体等任务，验证从观察到执行再到反馈的完整过程。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">慕尼黑工业大学<span>2025 — 2026</span></div>
+              <div class="work-content">
+                <h3 id="opendrivevla">OpenDriveVLA 2.0</h3>
+                <p class="work-subtitle">
+                  驾驶策略学习 · 闭环强化学习
+                </p>
+                <p>
+                  车怎么开，决定了模型下一刻看到什么。我接入 Bench2Drive 闭环评测，完成思维链监督微调和动作预测头的替换，随后在动作 token 上实现了 GRPO，并让策略通过与仿真环境实时交互进行在线强化学习。
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/opendrivevla-action-policy.webp" target="_blank" rel="noopener" aria-label="查看 OpenDriveVLA 动作 token 架构原图">
+                    <img src="assets/work/opendrivevla-action-policy.webp" width="1672" height="941" loading="lazy" decoding="async" alt="原版 OpenDriveVLA 用文本生成路点坐标。改进后的模型预测离散动作 token，再通过码本解码为行驶轨迹。" />
+                  </a>
+                  <figcaption>两个版本共用视觉和语言主干。在学位论文中，我把模型的输出从文本形式的路点坐标改成了可解码为行驶轨迹的离散动作 token。</figcaption>
+                </figure>
+                <details>
+                  <summary>
+                    从轨迹预测到闭环交互 <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      我先搭建了可重复运行的评测流程，再逐步改进模型的推理和动作预测。把策略训练接入 Bench2Drive 后，模型能从自己的驾驶行为带来的后果中学习。我也能在同一套实验里观察，训练上的改动如何影响实际行驶表现。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+          <div class="code-heading" id="repositories">
+            <h3>我的 GitHub 项目</h3>
+            <a href="https://github.com/leolee416?tab=repositories"
+              >全部仓库 <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="code-projects">
+            <a
+              class="code-project"
+              href="https://github.com/leolee416/End2EndAD"
+              ><div class="code-project-top">
+                <span>自动驾驶</span><span aria-hidden="true">↗</span>
+              </div>
+              <h4>End2EndAD</h4>
+              <p>
+                研究视觉驾驶模型，使用在 CitySample 仿真环境中采集的多相机数据。
+              </p>
+              <span class="code-stack">Python · CNN · LSTM</span></a
+            >
+            <a
+              class="code-project"
+              href="https://github.com/leolee416/3D_Scanning_and_Motion_Capture"
+              ><div class="code-project-top">
+                <span>三维感知</span><span aria-hidden="true">↗</span>
+              </div>
+              <h4>复现 KinectFusion</h4>
+              <p>
+                用 CUDA 加速 TSDF 融合，实时重建稠密三维表面并跟踪相机位姿。
+              </p>
+              <span class="code-stack">C++ · CUDA · RGB-D</span></a
+            >
+          </div>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <div class="section-heading">
+            <h2 id="notes-title">研究手札</h2>
+          </div>
+          <div class="notes-list">
+            <article class="work-item">
+              <div class="work-meta">随笔<span class="note-languages"><a href="writing/robot-harness.html" lang="en" hreflang="en">English</a> / <a href="writing/robot-harness-zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></span></div>
+              <div class="work-content">
+                <h3 id="robot-harness">
+                  <a href="writing/robot-harness-zh.html">当模型越来越强，机器人的 Harness 还该剩下什么？&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  机器人双手抱着一箱水，面前是一扇弹簧门。它该调用哪个工具？推了一下，又怎么知道门到底动没动？
+                </p>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">交互回放 · 英文<span>Robot Use Agent</span></div>
+              <div class="work-content">
+                <h3 id="robot-tool-use">
+                  <a href="robot-tool-use.html" hreflang="en">仿真中的机器人工具调用&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  一边看机器人的相机画面，一边逐步回放工具调用。抓取、转向或停下之前，机器人看到了什么？
+                </p>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">实验笔记 · 英文<span>小鹏机器人 · 2025</span></div>
+              <div class="work-content">
+                <h3 id="embodied-evaluation">
+                  <a href="writing/embodied-evaluation.html" hreflang="en">具身评测与空间学习&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  空间推理变强了，机器人就更擅长导航和规划吗？在我的实验里，MindCube 得分最高的那一版模型，规划得分反而最低。
+                </p>
+                <details>
+                  <summary>
+                    训练方案与能力取舍 <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      我用 VLMEvalKit 在 15 种评测配置下为 8 个模型建立基线，对比了 LLaMA-Factory 和 ms-swift 在多图、长视频和多机训练中的表现，适配了 InternVL3.5 和 Qwen3-VL，并将评测接入训练监控。
+                    </p>
+                    <p>
+                      用 10% 的 MindCube RawQA 数据做监督微调后，Qwen2.5-VL-7B 的 MindCube 得分从 34.57 升至 53.24。混合 MindCube 和 WeThink 数据训练后，得分达到 78.19，但 ShareRobot 规划得分从 45 降到了 29。把不同任务放在一起复测，才能看到空间推理进步的同时，哪些能力退步了。
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="background" class="section background" aria-labelledby="background-title">
+          <div class="section-heading">
+            <h2 id="background-title">教育经历</h2>
+            <a href="cv.html" hreflang="en">英文简历 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="education-row">
+            <div>
+              <h3>慕尼黑工业大学</h3>
+              <p>机器人、认知与智能专业 · 硕士阶段</p>
+            </div>
+            <span>2023 年 9 月入学</span>
+          </div>
+          <div class="education-row">
+            <div>
+              <h3>深圳大学</h3>
+              <p>机械设计制造及其自动化专业 · 工学学士</p>
+            </div>
+            <span>2018 — 2022</span>
+          </div>
+        </section>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">一起做能用在真机上的研究。</h2>
+          <p>
+            如果你也在研究具身推理、机器人智能体，或正在把研究成果用到真实环境中，欢迎来信交流。
+          </p>
+          <a href="mailto:zhenjiang1.li@tum.de"
+            >zhenjiang1.li@tum.de <span aria-hidden="true">↗</span></a
+          >
+        </section>
+      </main>
+      <footer>
+        <span>© 2026 黎振江</span><span>更新于 2026 年 12 月</span
+        ><a href="#main">回到顶部 ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>

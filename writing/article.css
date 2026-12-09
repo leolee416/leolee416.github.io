@@ -1,0 +1,30 @@
+.field-notes {
+  max-width: 700px;
+  margin: clamp(32px, 6vw, 66px) auto;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.field-notes h1 {
+  display: block;
+  max-width: 660px;
+  margin: 10px 0 19px;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -.045em;
+}
+.field-notes .byline, .field-notes caption, .field-notes .source-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.field-notes .lead { font-size: 19px; line-height: 1.6; color: var(--ink); }
+.field-notes h2 { margin: 35px 0 12px; }
+.field-notes p + p { margin-top: 14px; }
+.field-notes p { color: var(--text); }
+.field-notes .source-note { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+.score-table { margin: 20px 0; }
+.score-table table { border-collapse: collapse; width: 100%; font-size: clamp(11px, 2.8vw, 14px); line-height: 1.45; }
+.score-table caption { text-align: left; margin-bottom: 8px; }
+.score-table th, .score-table td { text-align: right; padding: 10px clamp(3px, 1vw, 10px); border-bottom: 1px solid var(--line); }
+.score-table th:first-child { text-align: left; }
+.score-table thead { background: var(--tint); }
+.score-table tbody td { font-variant-numeric: tabular-nums; }
+.score-table strong { color: var(--accent); }

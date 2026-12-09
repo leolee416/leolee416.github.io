@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# The site publishes only the web CV.
+*.pdf

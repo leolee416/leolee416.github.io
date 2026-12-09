@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zhenjiang Li — robotics and machine learning. Research interests in embodied System 2, Robot Use Agent, multimodal post-training, and agents that work on real robots."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Zhenjiang Li · Embodied Intelligence" />
+    <meta
+      property="og:description"
+      content="Embodied intelligence across models, agents, and robots. Studying how learning, reasoning, and physical interaction shape intelligent behavior."
+    />
+    <meta property="og:type" content="website" />
+    <title>Zhenjiang Li · Embodied Intelligence</title>
+    <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;450;500;550;600;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-CN" href="index-zh.html" />
+    <link rel="stylesheet" href="style.css?v=quiet-language" />
+    <script src="home.js?v=quiet-language" defer></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <div class="home-masthead">
+          <a class="identity" href="#main" aria-label="Zhenjiang Li, home">
+            <span class="name-mark" lang="zh" aria-hidden="true">黎</span>
+            <span>Zhenjiang Li</span>
+          </a>
+          <p class="sidebar-field">Robotics &amp;<br>machine learning</p>
+          <a class="home-language" href="index-zh.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a>
+        </div>
+        <nav aria-label="Main navigation">
+          <a href="#main">About</a>
+          <a href="#research">Research interests</a>
+          <a href="#work">Projects</a>
+          <a href="#notes">Research notes</a>
+          <a href="#background">Background</a>
+          <a href="cv.html">Curriculum vitae <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="sidebar-contact">
+          <a href="mailto:zhenjiang1.li@tum.de">Email <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leolee416">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="home-language" href="index-zh.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a>
+        </div>
+      </header>
+      <main id="main">
+        <section class="intro" aria-labelledby="name">
+          <h1 id="name">
+            Zhenjiang Li<span class="chinese" lang="zh">黎振江</span>
+          </h1>
+          <p class="affiliation">Currently at <strong>XPENG Robotics</strong></p>
+          <p class="intro-title">
+            I study how models use <em>robot tools</em><br class="desktop-break" />
+            to observe, act, and decide what comes next.
+          </p>
+          <div class="intro-copy">
+            <p>
+              I study how learned model capabilities, agent architectures, and
+              physical embodiment jointly shape intelligent behavior. My research
+              interests center on embodied System 2 and Robot Use Agent (RUA),
+              connecting multimodal learning and reasoning with planning,
+              execution, and feedback from the physical world.
+            </p>
+            <p>
+              My foundation is in robotics, control, and machine learning at the
+              Technical University of Munich. I began with embodied evaluation
+              and spatial-reasoning training, then studied driving policies that
+              learn through closed-loop simulation. At XPENG Robotics, I contribute to
+              Capek model post-training and HODAgent, and lead the VLT task-planning
+              module. These experiences inform how I diagnose failures across
+              learned capabilities, the information available to the model, and
+              physical execution.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:zhenjiang1.li@tum.de"
+              >Email <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/leolee416"
+              >GitHub <span aria-hidden="true">↗</span></a
+            ><a href="cv.html"
+              >Curriculum vitae <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+
+        <section
+          class="section research"
+          id="research"
+          aria-labelledby="research-title"
+        >
+          <div class="section-heading">
+            <h2 id="research-title">Research interests</h2>
+          </div>
+          <div class="interests">
+            <article>
+              <h3>Embodied System 2</h3>
+              <p>
+                How can models learn to reason about space, physical state, and
+                action consequences? I study how these capabilities support
+                deliberate planning and how they can be trained and evaluated
+                through embodied tasks.
+              </p>
+            </article>
+            <article>
+              <h3>Robot Use Agent <span class="muted">/ RUA</span></h3>
+              <p>
+                How should learned reasoning interact with robot skills, memory,
+                and feedback? I explore agent architectures that ground decisions
+                in what a robot can perceive and execute, and adapt when actions
+                produce unexpected outcomes.
+              </p>
+            </article>
+            <article>
+              <h3>Learning through interaction</h3>
+              <p>
+                How can interaction improve both models and agent systems? I
+                explore multimodal post-training and reinforcement learning,
+                using closed-loop evaluation to understand model limitations,
+                system behavior, and transfer to real robots.
+              </p>
+            </article>
+          </div>
+          <aside class="research-values">
+            <span class="values-label">How I approach research</span>
+            <p>
+              I care about
+              <strong>solid research with real-world impact.</strong> I value
+              careful experiments, reproducible results, and working systems. I
+              want my work to improve what robots can actually do.
+            </p>
+          </aside>
+        </section>
+
+        <section class="section" id="work" aria-labelledby="work-title">
+          <div class="section-heading">
+            <h2 id="work-title">Projects</h2>
+          </div>
+          <div class="work-list">
+            <article class="work-item">
+              <div class="work-meta">XPENG Robotics<span>2026 — present</span></div>
+              <div class="work-content">
+                <h3 id="vlt-planner">VLT Planner</h3>
+                <p class="work-subtitle">
+                  Task-planning module lead · Real-robot iteration
+                </p>
+                <p>
+                  I lead the planner that turns user instructions, visual context,
+                  and execution outcomes into robot skill calls. My work focuses
+                  on multi-step tasks, instruction changes during execution, and
+                  diagnosing field failures through replay and real-robot testing.
+                </p>
+                <figure class="work-figure keynote-figure">
+                  <a href="assets/work/xpeng-ai-day-systems.jpg" target="_blank" rel="noopener" aria-label="Open the full-size XPENG keynote slide on the vehicle and robot architectures">
+                    <img src="assets/work/xpeng-ai-day-systems.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="He Xiaopeng presents the vehicle and robot architectures side by side. The robot diagram places VLT task planning in System 2, above System 1 navigation and manipulation and System 0 whole-body control." />
+                  </a>
+                  <figcaption>On the robot side of the slide, VLT plans tasks in System 2. System 1 handles navigation and manipulation, and System 0 handles whole-body control. <a href="https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174">XPENG AI Day 2026 ↗</a></figcaption>
+                </figure>
+                <details>
+                  <summary>
+                    A planning problem &amp; its evaluation <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      “Shake my hand once we arrive” requires preserving the
+                      navigation goal, remembering a deferred request, and
+                      waiting for an actual arrival report. I implement
+                      arbitration over continuing, replacing, cancelling, and
+                      deferring tasks, with transitions grounded in execution
+                      feedback.
+                    </p>
+                    <p>
+                      In 117 offline replay cases, refreshing visual input and
+                      constraining the plan format increased fully correct tool
+                      calls from 87 to 109 (74.4% to 93.2%). Correctness requires
+                      matching the tool, parameters, and call order. I also turn
+                      real-robot failures, including repeated follow requests
+                      causing unintended stops, into regression cases.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">XPENG Robotics<span>2026 — present</span></div>
+              <div class="work-content">
+                <h3 id="capek">Capek 0.5</h3>
+                <p class="work-subtitle">
+                  Model capabilities · Post-training &amp; consolidation
+                </p>
+                <p>
+                  How can a model judge whether an action worked and how far a
+                  task has progressed? I work on physical-state verification
+                  through data construction, CoT SFT, and reinforcement learning,
+                  and contribute to model merging and multi-teacher on-policy
+                  distillation (MOPD) to combine specialist capabilities.
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/capek-specialist-training.webp" target="_blank" rel="noopener" aria-label="Open the full-size Capek training diagram">
+                    <img src="assets/work/capek-specialist-training.webp" width="1650" height="677" loading="lazy" decoding="async" alt="A base model branches into spatial reasoning, temporal understanding, action guidance, and state verification specialists, then merges into a single policy." />
+                  </a>
+                  <figcaption>Four specialists are merged with TIES, then supervise a single student through on-policy distillation.</figcaption>
+                </figure>
+                <a class="paper-link" href="https://arxiv.org/abs/2608.06756">
+                  Capek 0.5 · arXiv <span aria-hidden="true">↗</span>
+                </a>
+                <details>
+                  <summary>
+                    Training &amp; evaluation <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      I construct supervision from BEHAVIOR-1K trajectories,
+                      select training examples using repeated model sampling,
+                      and design rewards for state judgments, task progress,
+                      and action semantics. In a 1,000-example image-based state
+                      verification evaluation, Qwen3.5-35B-A3B improved from
+                      66.10% to 78.00% after RL.
+                    </p>
+                    <p>
+                      My consolidation work includes comparisons of TIES weight
+                      merging and MOPD. In MOPD, the student generates responses
+                      and domain-specific teachers provide supervision. We
+                      evaluate the combined model alongside specialists to
+                      examine capability retention and trade-offs.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">XPENG Robotics<span>2026</span></div>
+              <div class="work-content">
+                <h3 id="hodagent">HODAgent</h3>
+                <p class="work-subtitle">
+                  System 2 architecture · Simulation &amp; real-robot interaction
+                </p>
+                <p>
+                  Keeping perception, memory, and planning aligned while a
+                  robot acts. I contribute to the agent architecture and harness
+                  design, and am responsible for Unitree G1 integration,
+                  connecting high-level decisions to observations and action
+                  feedback in simulation and on the physical robot.
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/hodagent-architecture.webp" target="_blank" rel="noopener" aria-label="Open the full-size HODAgent architecture diagram">
+                    <img src="assets/work/hodagent-architecture.webp" width="1900" height="902" loading="lazy" decoding="async" alt="Text, voice, and robot observations flow through the Env-Interactor, Planner, and Executor. All three use hierarchical memory and connect to either a simulator or a physical robot." />
+                  </a>
+                  <figcaption>The planner prepares the next action while the executor runs the current one. Figure 3 from the HODAgent manuscript.</figcaption>
+                </figure>
+                <a class="paper-link" href="https://arxiv.org/abs/2608.17584">
+                  HODAgent · arXiv (withdrawn) <span aria-hidden="true">↗</span>
+                </a>
+                <details>
+                  <summary>
+                    Architecture &amp; embodiment <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      Observations are refreshed asynchronously during execution.
+                      The next planning step uses current imagery, recent
+                      observations, action history, and actual outcomes, allowing
+                      decisions to follow changes in the scene.
+                    </p>
+                    <p>
+                      I develop shared RGB-D observation, movement, turning,
+                      stopping, and state-feedback interfaces for MuJoCo and
+                      the G1, and validate the complete interaction loop through
+                      tasks such as searching for and approaching a target object.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">TU Munich<span>2025 — 2026</span></div>
+              <div class="work-content">
+                <h3 id="opendrivevla">OpenDriveVLA 2.0</h3>
+                <p class="work-subtitle">
+                  Driving policy learning · Closed-loop reinforcement learning
+                </p>
+                <p>
+                  Studying policies whose actions change their next observation.
+                  I integrated Bench2Drive evaluation, implemented CoT SFT and
+                  action-head replacement, then developed GRPO over action
+                  tokens and online RL through interaction with the simulator.
+                </p>
+                <figure class="work-figure">
+                  <a href="assets/work/opendrivevla-action-policy.webp" target="_blank" rel="noopener" aria-label="Open the full-size OpenDriveVLA action-token architecture diagram">
+                    <img src="assets/work/opendrivevla-action-policy.webp" width="1672" height="941" loading="lazy" decoding="async" alt="The original OpenDriveVLA generates waypoint coordinates as text. The modified model predicts discrete motion tokens that a codebook decodes into a driving trajectory." />
+                  </a>
+                  <figcaption>Both policies share the vision and language backbone. In my thesis, I changed the output to motion tokens that decode into an executable trajectory.</figcaption>
+                </figure>
+                <details>
+                  <summary>
+                    From prediction to interaction <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      I established a repeatable evaluation pipeline before
+                      iterating on reasoning and action prediction. Connecting
+                      policy training to Bench2Drive then made the consequences
+                      of the policy's own actions part of its learning process,
+                      bringing model optimization and closed-loop behavior into
+                      the same experimental workflow.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+          <div class="code-heading" id="repositories">
+            <h3>From my GitHub</h3>
+            <a href="https://github.com/leolee416?tab=repositories"
+              >All repositories <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="code-projects">
+            <a
+              class="code-project"
+              href="https://github.com/leolee416/End2EndAD"
+              ><div class="code-project-top">
+                <span>Autonomous driving</span><span aria-hidden="true">↗</span>
+              </div>
+              <h4>End2EndAD</h4>
+              <p>
+                Visual driving models and multi-camera data collected in the
+                CitySample simulator.
+              </p>
+              <span class="code-stack">Python · CNN · LSTM</span></a
+            >
+            <a
+              class="code-project"
+              href="https://github.com/leolee416/3D_Scanning_and_Motion_Capture"
+              ><div class="code-project-top">
+                <span>3D perception</span><span aria-hidden="true">↗</span>
+              </div>
+              <h4>KinectFusion reproduction</h4>
+              <p>
+                Real-time dense surface mapping and tracking with TSDF fusion
+                and CUDA.
+              </p>
+              <span class="code-stack">C++ · CUDA · RGB-D</span></a
+            >
+          </div>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <div class="section-heading">
+            <h2 id="notes-title">Research notes</h2>
+          </div>
+          <div class="notes-list">
+            <article class="work-item">
+              <div class="work-meta">Essay<span class="note-languages"><a href="writing/robot-harness.html" lang="en" hreflang="en">English</a> / <a href="writing/robot-harness-zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></span></div>
+              <div class="work-content">
+                <h3 id="robot-harness">
+                  <a href="writing/robot-harness.html">As Models Get Stronger, What Should Remain in a Robot's Harness?&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  A robot reaches a spring door with both hands full. Which tool
+                  should it call, and how can it tell whether the door moved?
+                </p>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">Interactive replay<span>Robot Use Agent</span></div>
+              <div class="work-content">
+                <h3 id="robot-tool-use">
+                  <a href="robot-tool-use.html">Robot tool use in simulation&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  Step through a simulated robot’s tool calls alongside its camera views.
+                  See what it observes before grasping an object, changing course, or stopping.
+                </p>
+              </div>
+            </article>
+            <article class="work-item">
+              <div class="work-meta">Article<span>XPENG Robotics · 2025</span></div>
+              <div class="work-content">
+                <h3 id="embodied-evaluation">
+                  <a href="writing/embodied-evaluation.html">Embodied evaluation &amp; spatial learning&nbsp;<span aria-hidden="true">→</span></a>
+                </h3>
+                <p>
+                  Does better spatial reasoning help a robot navigate and plan?
+                  In my experiments, the checkpoint with the highest MindCube
+                  score had the lowest planning score.
+                </p>
+                <details>
+                  <summary>
+                    Training choices &amp; capability trade-offs <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="detail-content">
+                    <p>
+                      Using VLMEvalKit, I established baselines for 8 models over
+                      15 evaluation configurations. I compared LLaMA-Factory and
+                      ms-swift for multi-image, long-video, and multi-node
+                      training, adapted InternVL3.5 and Qwen3-VL, and connected
+                      evaluation to training monitoring.
+                    </p>
+                    <p>
+                      For Qwen2.5-VL-7B, the MindCube score rose from 34.57 to
+                      53.24 with SFT on 10% of MindCube RawQA, and reached 78.19
+                      with a MindCube–WeThink mixture. The mixed model's
+                      ShareRobot planning score fell from 45 to 29. Cross-task
+                      regression evaluation exposed the trade-off alongside
+                      the spatial-reasoning gain.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="background" class="section background" aria-labelledby="background-title">
+          <div class="section-heading">
+            <h2 id="background-title">Background</h2>
+            <a href="cv.html">Full CV <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="education-row">
+            <div>
+              <h3>Technical University of Munich</h3>
+              <p>Master's studies in Robotics, Cognition, Intelligence</p>
+            </div>
+            <span>Enrolled Sep 2023</span>
+          </div>
+          <div class="education-row">
+            <div>
+              <h3>Shenzhen University</h3>
+              <p>B.Eng. in Mechanical Design, Manufacturing and Automation</p>
+            </div>
+            <span>2018 — 2022</span>
+          </div>
+        </section>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Let's build something that works.</h2>
+          <p>
+            I'm happy to connect about embodied reasoning, robot agents, and
+            research with practical impact.
+          </p>
+          <a href="mailto:zhenjiang1.li@tum.de"
+            >zhenjiang1.li@tum.de <span aria-hidden="true">↗</span></a
+          >
+        </section>
+      </main>
+      <footer>
+        <span>© 2026 Zhenjiang Li</span><span>Updated December 2026</span
+        ><a href="#main">Back to top ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>

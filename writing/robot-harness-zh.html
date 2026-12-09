@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="机器人双手抱着一箱水，遇到了一扇弹簧门。通过三幅交互图，看看慢推理、全身控制与物理反馈如何相互影响。" />
+  <title>当模型越来越强，机器人的 Harness 还该剩下什么？ · Zhenjiang Li</title>
+  <link rel="alternate" hreflang="en" href="robot-harness.html" />
+  <link rel="icon" href="../assets/avatar.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="robot-harness.css?v=original-diagrams" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;550;600;650;700&amp;display=swap" />
+  <script src="robot-harness.js?v=original-diagrams" defer></script>
+</head>
+<body class="harness">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="identity" href="../index-zh.html"><span class="name-mark" lang="zh" aria-hidden="true">黎</span>黎振江</a>
+      <nav aria-label="文章导航">
+        <a href="../index-zh.html#notes">← 研究手札</a>
+        <div class="language" role="group" aria-label="语言"><a lang="en" hreflang="en" href="robot-harness.html">English</a><span aria-current="page">中文</span></div>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="field-notes">
+        <header>
+          <p class="byline">黎振江 · Robot Use Agent</p>
+          <h1>当模型越来越强，<span>机器人的 Harness 还该剩下什么？</span></h1>
+          <nav class="figure-links" aria-label="交互图">
+            <a href="#architecture">控制与反馈 ↓</a>
+            <a href="#sequence">弹簧门时序 ↓</a>
+            <a href="#camera">收音机实验 ↓</a>
+          </nav>
+        </header>
+
+      <p id="p1">假设我们给一台人形机器人下达一条很普通的指令：</p>
+
+      <blockquote class="instruction" id="p2"><p>“去杂物间，把地上那箱矿泉水搬到客厅茶几上。”</p></blockquote>
+
+      <p id="p3">它找到了杂物间，走到箱子面前，顺利弯腰抱起了箱子。到目前为止，导航、抓取、全身平衡，三个模块都完成了自己的任务。</p>
+
+      <p id="p4">然后，它遇到了一扇会自动回弹的门。</p>
+
+      <p id="p5">它的两只手都抱着箱子。想要穿过这扇门，它需要侧过身体，用肩膀抵住门板，一边感受门的回弹力，一边调整重心向前迈步。</p>
+
+      <p id="p6">问题来了：这一步，应该调用哪个工具？</p>
+
+      <p id="p7">过去一段时间，我们一边跟踪机器人领域的 Robot-Use Agent（RUA）和 Harness 工作，一边在物理仿真里搭了一套导航与操作工具链。越做越觉得有一个反差很有意思：软件 Agent 圈都在讨论如何把 Harness 做得更薄；而给 Agent 装上一具物理身体之后，系统里的复杂度却似乎越来越多。</p>
+
+      <p id="p8"><strong>当模型越来越强，机器人 Harness 里哪些东西会逐渐消失，哪些东西会长期存在，甚至变得更加重要？</strong></p>
+
+      <h2 id="body">一、当 Agent 拥有了身体</h2>
+
+      <p id="p11">很多人认为，Coding Agent 只需要一个 Bash，而机器人却需要导航、抓取、运动规划、全身控制等一大堆工具。</p>
+
+      <p id="p12">这个比较其实有点不公平。</p>
+
+      <p id="p13">当我们给模型一个 Bash 时，也顺手给了它一个发展了几十年的操作系统——文件系统、编译器、进程调度、标准错误流，全都是已经铺好的基础设施。而我们讨论机器人 Harness 为什么重时，常常把任务特判、运动规划、全身控制和物理回执混在了一起。</p>
+
+      <p id="p14">那么，机器人的操作系统是什么？</p>
+
+      <h2 id="constraints">二、当动作串成复合任务，下行接口躲不开的三道物理约束</h2>
+
+      <p id="p17">如果暂时忽略各家实现细节——有的直接给模型开放原生 ROS 2 终端现场写闭环脚本（如 <a href="https://arxiv.org/abs/2610.02459">OpenRUA</a>），另一些显式封装了看图选点（spot）以及 <code>navigate_to_pixel</code>、<code>move_tcp</code>、IK 等经典算法原语——从系统职责来看，面向复合任务的机器人架构大多可以抽象成三层：</p>
+
+      <ul id="p18">
+<li><strong>上层（RUA 编排，典型 0.2–2 Hz）</strong>：看图选点、拆解目标、调度跨领域工具并处理异常恢复（如 <a href="https://arxiv.org/abs/2610.34370">ThinkLocoManip</a> 将步态也纳入平级工具）。</li>
+<li><strong>中层（原语与控制接口，典型 10–30 Hz）</strong>：把图像上的意图翻译成三维空间里的具体位置与可执行动作。</li>
+<li><strong>底层（全身控制 WBC / RL，典型 50–500 Hz）</strong>：兜住步态平衡、柔顺力控与防跌倒。</li>
+</ul>
+
+      <figure class="original-diagram" id="architecture">
+        <iframe
+          src="../assets/robot-harness/rua-architecture.html?theme=light&amp;present=1"
+          title="全身复合任务 RUA 的三层抽象与上行反馈断层"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <figcaption>
+          <span><span class="pan-hint">左右滑动浏览，</span>点击节点或连线查看详情</span>
+          <a href="../assets/robot-harness/rua-architecture.html?theme=light" target="_blank" rel="noopener">在新标签页打开 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+
+      <p id="p20">只把“往下发指令”的动作接口做好，依然撑不起复合任务：</p>
+
+      <p id="p21"><strong>第一，原语粒度的两难。</strong> 停留在离散的 <code>navigate_to_pixel</code> 加 <code>move_tcp</code>，默认走和抓可以前后拆开，很难表达“抱箱侧身抵门”；下沉到连续的全身任务空间（如 <a href="https://arxiv.org/abs/2606.06493">HANDOFF</a> 将全身控制压成 10 维速度、高度与双腕位姿），表达力开了，VLM 却对动力学和力矩边界缺乏直觉。</p>
+
+      <p id="p22"><strong>第二，一个子任务的成功，可能恰好改变了下一个子任务的可行域。</strong> 我们在 B1K / OmniGibson 仿真里用 R1Pro 做过一次很普通的物理搬运：抓起一块只有 <strong>80 g</strong> 的小方块，走一段路再原路放回桌面。结果抓取和出发都很顺利，返程与放置却接连卡壳：</p>
+
+      <ul id="p23">
+<li><strong>第一次卡在返程。</strong> 空手走路时机器人可以快速掉头，可一旦伸出手臂、捏着哪怕只有 80 g 的方块再按同样速度急转弯，甩出来的惯性立刻把上身关节拽偏，触发了安全急停。放慢持物时的转弯速度，它才稳稳走完返程。</li>
+<li><strong>第二次卡在放置。</strong> 返程稳稳到点后，轮到操作模块放下箱子，系统却突然报“身体倾斜超限”拒绝执行。乍看像方块压歪了身体，一查才发现和重量无关——操作模块的监测代码把机器人<strong>导航时正常的底盘转身</strong>，误算成了躯干歪斜。去掉底盘朝向的影响后，方块一次放下。</li>
+</ul>
+
+      <p id="p24">日常场景也是如此：导航只要停在柜子前就算成功，却可能刚好站在柜门拉开的扇形区域里，双脚把门堵死。</p>
+
+      <p id="p25"><strong>第三，物理世界不会等你思考完。</strong> 当上层推理偶尔卡顿两三秒，底层必须先毫秒级自主垫步保住平衡，而此时上层基于旧画面发来的 <code>navigate_to_pixel</code> 就成了过期指令：</p>
+
+      <figure class="original-diagram" id="sequence">
+        <iframe
+          src="../assets/robot-harness/rua-async-sequence.html?theme=light&amp;present=1"
+          title="抱箱过弹簧门 — 慢思考与快平衡的异步失步"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <figcaption>
+          <span><span class="pan-hint">左右滑动浏览，</span>点击消息箭头查看详情</span>
+          <a href="../assets/robot-harness/rua-async-sequence.html?theme=light" target="_blank" rel="noopener">在新标签页打开 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+
+      <p id="p27"><strong>在复合任务里，一个原语的价值，不仅取决于它完成当前动作的成功率，还取决于它为下一阶段保留了多少可行的选择。</strong></p>
+
+      <p id="p28">站位耦合、参考系冲突与毫秒级平衡都属于物理世界的硬约束，不会因为模型变聪明而消失。既然执行中的意外躲不掉，当身体在下面卡住或偏离预期时，上层模型怎么知道到底发生了什么？</p>
+
+      <h2 id="feedback">三、被忽略的另一半接口：身体如何告诉 Agent 自己的处境？</h2>
+
+      <p id="p31">回到第一张图里那条向回走的紫色虚线。我们花了大量时间设计机器人的 Action Space，却很少用同等精力设计它的上行反馈。尽管 <a href="https://arxiv.org/abs/2609.15195">HarnessVLN</a>、<a href="https://arxiv.org/abs/2610.34370">ThinkLocoManip</a> 和 <a href="https://arxiv.org/abs/2611.29377">Contact Harness</a> 已在推进结构化回执与接触感知，但我们实验里最反直觉的两次失败，依然卡在物理事件如何被解释并传回给大脑。</p>
+
+      <h3 id="contact">1. 方块碰到桌面，为什么算失败？</h3>
+
+      <p id="p33">我们在 B1K 仿真里测过“持物下降寻找桌面”：抓着 80 g 方块缓降，目标本来就是碰到桌面再释放。旧版跑了两次，方块稳稳触桌，系统记录的成功次数却是 <strong>0/2</strong>——因为碰撞护栏把“手持载荷触碰环境”一刀切成了异常碰撞。把预期触桌改写为正常停止条件后，立刻变成 <strong>2/2 成功</strong>。</p>
+
+      <p id="p34">同一个接触事件，搬运途中是事故，放置时却是目标。<strong>物理世界只产生事件，任务才赋予事件意义。</strong></p>
+
+      <h3 id="radio">2. 202 次工具调用之后，收音机为什么还没打开？</h3>
+
+      <p id="p36">在 B1K 任务 <code>turning_on_radio</code> 的一次测试里，我们给模型配齐了观察、打点、导航和按压工具，并写清了开关触发规则。整轮跑了约两小时、发起 <strong>202 次工具调用</strong>（含 6 次按压），最终超时失败；查底层接触统计，收音机的有效指尖接触次数是 <strong>0</strong>。</p>
+
+      <p id="p37">打开第 18 轮日志，模型非常笃定地写下：</p>
+
+      <blockquote id="p38">
+<p>&quot;The radio's red toggle button is clearly visible at ~[535, 538]. Let me ground it and bind the target.&quot;</p>
+</blockquote>
+
+      <p id="p39">下面是它当时看到的画面：</p>
+
+      <figure class="interactive camera" id="camera" data-view="0" aria-labelledby="camera-heading">
+        <figcaption><strong id="camera-heading">模型看到了什么？</strong><a class="expand-view" href="../assets/robot-harness/radio-agent-view.png" target="_blank" rel="noopener">查看原图 <span aria-hidden="true">↗</span></a></figcaption>
+        <div class="switches" role="group" aria-label="相机视图"><button type="button" aria-pressed="true">原始画面</button>
+<button type="button" aria-pressed="false">模型落点</button>
+<button type="button" aria-pressed="false">查看全貌</button></div>
+        <button type="button" class="camera-frame" aria-label="依次切换相机视图">
+          <img src="../assets/robot-harness/radio-agent-view.png" alt="厨房灶台旁的浅蓝色电器，控制面板上有红色标记。" loading="lazy" width="720" height="720" />
+          <span class="point" aria-hidden="true"></span>
+          <span class="outline" aria-hidden="true">微波炉</span>
+        </button>
+        <div class="figure-reading" aria-live="polite">
+          <p>失败轨迹的第 18 轮。模型正在寻找收音机开关。</p><p hidden>模型说它在 [535, 538] 附近看见了红色开关。再看看落点旁的旋钮。</p><p hidden>拉远后可以看到玻璃门和两个旋钮。红色标记位于微波炉的控制面板上。</p>
+        </div>
+      </figure>
+
+      <p id="p41">画面正中央那台挂着红色标记的浅蓝色机器，根本不是收音机，而是微波炉。</p>
+
+      <p id="p42">接下来的绝大多数轮次，这个拥有完整闭环的 Agent 一直在认真围绕微波炉调整站位、重新打点，屡屡撞到台面和冰箱门触发 <code>unexpected_contact</code>，却始终把它当成局部执行误差，换个措辞把失败的动作原地再跑一遍。<strong>拥有闭环能力的 Agent，依然可能在错误的假设里不断闭环。</strong></p>
+
+      <p id="p43">另一轮独立的收音机实验则暴露了反面问题：第 116 次按压的末端误差只有约 <strong>0.0016 mm</strong>、轨迹判为完成，收音机依然没开；而旧日志没记目标接触与重叠计数，事后连人都无法确认指尖到底碰没碰到按钮。</p>
+
+      <table id="p44">
+<thead>
+<tr>
+<th scope="col">反馈层次</th>
+<th scope="col">Agent 收到的信息示意</th>
+<th scope="col">上层能够做出的反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>执行结果</strong></th>
+<td><code>Grasp failed</code> / <code>press completed</code></td>
+<td>缺乏线索，大概率原地重试</td>
+</tr>
+<tr>
+<th scope="row"><strong>状态事实</strong></th>
+<td><code>TCP 误差 0.0016 mm；未检测到指尖有效接触</code></td>
+<td>排除轨迹偏差，知道未产生有效作用</td>
+</tr>
+<tr>
+<th scope="row"><strong>物理归因</strong></th>
+<td><code>目标超出当前站位的可达范围</code> / <code>台面阻挡</code></td>
+<td>将注意力切向站位、姿态或避障</td>
+</tr>
+<tr>
+<th scope="row"><strong>决策支持</strong></th>
+<td><code>当前不可达，左前方存在可行站位</code></td>
+<td>直接恢复，但底层开始越权替大脑规划</td>
+</tr>
+</tbody>
+</table>
+
+      <p id="p45">反馈究竟该停在物理事实、给出归因，还是直接给下一步建议？给得太浅，多步串联极易在错误假设里耗尽步数（假设每步在前提成立下独立成功率为 90% 且无有效恢复，十步端到端成功率大约只剩 35%）；给得太深，底层越权给出的建议又容易被现场意外障碍打脸。一条更诚实的底线是：<strong>在回执里明确分开“已测得的事实”、“基于证据的归因”和“当前还无法判断”。</strong></p>
+
+      <p id="p46">哪怕下一代模型再聪明，只要喂给它的物理回执含糊或失真，它照样会在错误的假设里空转。上行反馈不会因为模型变强而变薄，反而会变得更重要。</p>
+
+      <h2 id="design">四、模型越来越强，我们还应该写什么？</h2>
+
+      <p id="p49"><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Anthropic 工程博客</a>在讨论长程 Agent 的 Harness 设计时提过一个很实用的判断：</p>
+
+      <blockquote id="p50">
+<p>Harness 里的每一个组件，本质上都在编码一条“模型自己还做不到什么”的假设——这些假设既可能是错的，也可能随着模型变强很快过时。</p>
+</blockquote>
+
+      <p id="p51">把今天机器人 Harness 里的复杂度按来源拆开，未来几年的分化趋势其实很清晰：</p>
+
+      <table id="p52">
+<thead>
+<tr>
+<th scope="col">Harness 中的复杂度</th>
+<th scope="col">来源</th>
+<th scope="col">随着模型变强</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>认知补偿</strong></th>
+<td>模型不会长程规划、不会纠错、不会反思假设</td>
+<td>可能逐渐减少</td>
+</tr>
+<tr>
+<th scope="row"><strong>物理约束</strong></th>
+<td>实时性、动力学边界、接触冲击与平衡</td>
+<td>约束长期存在，实现方式可以演化</td>
+</tr>
+<tr>
+<th scope="row"><strong>交互与反馈</strong></th>
+<td>物理事件如何被测量、解释并传给决策层</td>
+<td>可能变得更加重要</td>
+</tr>
+<tr>
+<th scope="row"><strong>经验沉淀</strong></th>
+<td>反复出现的动作组合与恢复策略</td>
+<td>可能逐渐由模型自行构建</td>
+</tr>
+</tbody>
+</table>
+
+      <p id="p53"><strong>随着模型能力增强，机器人 Harness 可能会在认知层面越来越薄，而在物理交互层面越来越厚。模型越聪明，我们越需要让它准确地知道，自己的身体究竟能做到什么。</strong></p>
+
+      <p id="p54">具体到设计，系统里的能力大致会分成三类：</p>
+
+      <ol id="p55">
+<li><strong>沉淀为基础设施的基础工具</strong>：确定性原子原语（<code>navigate_to_pixel</code>、<code>move_tcp</code>、IK、紧凑任务空间接口）、事件驱动的异步运行时与毫秒级安全抢占、拓扑图与局部锚点分离的记忆外化，以及诚实汇报物理事实与不确定性的上行反馈通道。这些本质上是未来的具身操作系统底座——它们越成熟，上层真正的 Agent Harness 才越有可能像软件世界的 Bash 一样变薄。</li>
+<li><strong>值得工程师专门打磨的“精致工具”</strong>：围绕几个高频撞墙的物理窄口下功夫——面向下游可达性与扫掠空间的停靠微调、走动中的目标防漂移追踪，以及处理强接触和动态耦合的柔顺力控原语或在线自适应跟踪（如 <a href="https://arxiv.org/abs/2611.39194">ATLAS</a>）。好工具的标准很朴素：跨场景通用，且以<strong>外部世界的真实状态变化</strong>（而非“动作已发送”）作为成功判据。</li>
+<li><strong>留给模型自己抽象“顺手”工具的接口</strong>：工程师按物理原理和代码结构切工具，模型按自己的推理节奏和失败经验组合工具，两边切出来的抽象未必一致。与其由人不断替模型穷举长尾状态机，不如在基础工具和精致工具之上开放一层受安全护栏约束的组合与注册接口，允许模型把反复验证有效的感知脚本与恢复流程沉淀成自己“顺手”的新工具（<a href="https://arxiv.org/abs/2609.29166">HarnessPAI</a>、<a href="https://arxiv.org/abs/2611.41846">Harness²</a> 已能看到早期探索）。更远一点，当模型具备递归自我改进（RSI）能力时，人写工具与模型自造工具的边界会继续移动——今天至少不该把工具清单焊死成一份静态菜单。</li>
+</ol>
+
+      <h2 id="door">回到那扇门</h2>
+
+      <p id="p58">最后，回到那台抱着矿泉水、站在弹簧门前的机器人。</p>
+
+      <p id="p59">我们当然可以为它写一个专门的工具，叫 <code>pass_spring_door_while_carrying_water()</code>。</p>
+
+      <p id="p60">可如果明天它抱的是一摞书，面前是一扇半开的玻璃门呢？</p>
+
+      <p id="p61">我更希望我们为它准备好几种能力。</p>
+
+      <p id="p62">让它能够同时表达抱紧箱子、侧身抵门和向前移动的意图。让它在来不及思考的时候，身体依然能够维持平衡。也让它知道，刚才那一下，肩膀究竟有没有碰到门，门有没有被推动，箱子有没有开始滑落。</p>
+
+      <p id="p63">至于接下来应该继续借力，换一个角度，还是干脆把箱子放下，腾出一只手来开门，模型可以自己判断。</p>
+
+      <p id="p64">未来的模型或许会比今天聪明得多。我们今天精心编写的许多规划流程、恢复策略和工具组合，可能都会被它轻松取代。</p>
+
+      <p id="p65">但无论它有多聪明，当它用肩膀抵住一扇门时，它总得知道，那扇门到底动了没有。</p>
+      </article>
+    </main>
+    <footer><a href="../index-zh.html#notes">← 研究手札</a><a href="#main">回到顶部 ↑</a></footer>
+  </div>
+</body>
+</html>
