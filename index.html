@@ -24,7 +24,7 @@
     />
     <link rel="alternate" hreflang="en" href="index.html" />
     <link rel="alternate" hreflang="zh-CN" href="index-zh.html" />
-    <link rel="stylesheet" href="style.css?v=quiet-language" />
+    <link rel="stylesheet" href="style.css?v=hiking-portrait" />
     <script src="home.js?v=quiet-language" defer></script>
   </head>
   <body class="home-page">
@@ -55,14 +55,23 @@
       </header>
       <main id="main">
         <section class="intro" aria-labelledby="name">
-          <h1 id="name">
-            Zhenjiang Li<span class="chinese" lang="zh">黎振江</span>
-          </h1>
-          <p class="affiliation">Currently at <strong>XPENG Robotics</strong></p>
-          <p class="intro-title">
-            I study how models use <em>robot tools</em><br class="desktop-break" />
-            to observe, act, and decide what comes next.
-          </p>
+          <div class="intro-lead">
+            <div class="intro-identity">
+              <h1 id="name">
+                Zhenjiang Li<span class="chinese" lang="zh">黎振江</span>
+              </h1>
+              <p class="affiliation">Currently at <strong>XPENG Robotics</strong></p>
+            </div>
+            <a class="hiking-portrait" href="assets/hiking.jpg" target="_blank" rel="noopener"
+              aria-label="Open the full hiking photo in a new tab">
+              <img src="assets/hiking.jpg" width="1280" height="1707" fetchpriority="high"
+                alt="Zhenjiang Li on a hike overlooking a mountain town, holding two trekking poles." />
+            </a>
+            <p class="intro-title">
+              I study how models use <em>robot tools</em><br class="desktop-break" />
+              to observe, act, and decide what comes next.
+            </p>
+          </div>
           <div class="intro-copy">
             <p>
               I study how learned model capabilities, agent architectures, and
@@ -81,6 +90,7 @@
               learned capabilities, the information available to the model, and
               physical execution.
             </p>
+            <p>Outside of robotics, you’ll often find me hiking in the mountains.</p>
           </div>
           <div class="contact-links">
             <a href="mailto:zhenjiang1.li@tum.de"

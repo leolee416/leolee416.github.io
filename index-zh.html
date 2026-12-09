@@ -24,7 +24,7 @@
     />
     <link rel="alternate" hreflang="en" href="index.html" />
     <link rel="alternate" hreflang="zh-CN" href="index-zh.html" />
-    <link rel="stylesheet" href="style.css?v=quiet-language" />
+    <link rel="stylesheet" href="style.css?v=hiking-portrait" />
     <script src="home.js?v=quiet-language" defer></script>
   </head>
   <body class="home-page">
@@ -55,13 +55,22 @@
       </header>
       <main id="main">
         <section class="intro" aria-labelledby="name">
-          <h1 id="name">
-            黎振江<span class="english-name" lang="en">Zhenjiang Li</span>
-          </h1>
-          <p class="affiliation">现就职于<strong>小鹏机器人</strong></p>
-          <p class="intro-title">
-            <span>我研究模型如何</span><em>通过工具操控机器人</em>，<br />再根据反馈决定下一步。
-          </p>
+          <div class="intro-lead">
+            <div class="intro-identity">
+              <h1 id="name">
+                黎振江<span class="english-name" lang="en">Zhenjiang Li</span>
+              </h1>
+              <p class="affiliation">现就职于<strong>小鹏机器人</strong></p>
+            </div>
+            <a class="hiking-portrait" href="assets/hiking.jpg" target="_blank" rel="noopener"
+              aria-label="在新标签页查看徒步原照">
+              <img src="assets/hiking.jpg" width="1280" height="1707" fetchpriority="high"
+                alt="黎振江手持登山杖，身后是山谷里的小镇。" />
+            </a>
+            <p class="intro-title">
+              <span>我研究模型如何</span><em>通过工具操控机器人</em>，<br />再根据反馈决定下一步。
+            </p>
+          </div>
           <div class="intro-copy">
             <p>
               机器人要拿桌上的杯子。走到哪里，该停下来伸手？这类问题让我开始关注具身 System 2 和 Robot Use Agent（RUA）。我想弄清楚，模型的推理能力、智能体的设计和机器人自身的物理条件，如何共同影响它在真实环境中的判断和行动。
@@ -69,6 +78,7 @@
             <p>
               我在慕尼黑工业大学学习机器人、控制与机器学习。起初，我做具身能力评测和空间推理训练，后来在闭环仿真中研究自动驾驶策略。现在，我在小鹏机器人参与 Capek 模型后训练和 HODAgent 的研发，负责 VLT 任务规划模块。任务失败时，我习惯回看执行过程。是模型还没学会，做决定时缺了关键信息，还是动作没有执行到位？
             </p>
+            <p>工作之余，我喜欢去山里徒步。</p>
           </div>
           <div class="contact-links">
             <a href="mailto:zhenjiang1.li@tum.de"
