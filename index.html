@@ -16,139 +16,95 @@
     <meta property="og:type" content="website" />
     <title>Zhenjiang Li · Embodied Intelligence</title>
     <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;450;500;550;600;650;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="https://leolee416.github.io/" />
+    <meta property="og:image" content="https://leolee416.github.io/assets/hiking.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" hreflang="en" href="index.html" />
     <link rel="alternate" hreflang="zh-CN" href="index-zh.html" />
-    <link rel="stylesheet" href="style.css?v=hiking-portrait" />
-    <script src="home.js?v=quiet-language" defer></script>
+    <link rel="stylesheet" href="home.css?v=trail-1" />
+    <script src="home.js?v=trail-1" defer></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="site-header">
-        <div class="home-masthead">
-          <a class="identity" href="#main" aria-label="Zhenjiang Li, home">
-            <span class="name-mark" lang="zh" aria-hidden="true">黎</span>
-            <span>Zhenjiang Li</span>
-          </a>
-          <p class="sidebar-field">Robotics &amp;<br>machine learning</p>
-          <a class="home-language" href="index-zh.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a>
-        </div>
-        <nav aria-label="Main navigation">
+    <header class="site-header">
+      <div class="wrap home-masthead">
+        <a class="identity" href="#main" aria-label="Zhenjiang Li, home">
+          <span class="name-mark" lang="zh" aria-hidden="true">黎</span>Zhenjiang Li
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
           <a href="#main">About</a>
-          <a href="#research">Research interests</a>
+          <a href="#research">Research</a>
           <a href="#work">Projects</a>
           <a href="#notes">Research notes</a>
           <a href="#background">Background</a>
-          <a href="cv.html">Curriculum vitae <span aria-hidden="true">↗</span></a>
         </nav>
-        <div class="sidebar-contact">
-          <a href="mailto:zhenjiang1.li@tum.de">Email <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/leolee416">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="home-language" href="index-zh.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a>
-        </div>
-      </header>
-      <main id="main">
-        <section class="intro" aria-labelledby="name">
-          <div class="intro-lead">
-            <div class="intro-identity">
-              <h1 id="name">
-                Zhenjiang Li<span class="chinese" lang="zh">黎振江</span>
-              </h1>
-              <p class="affiliation">Currently at <strong>XPENG Robotics</strong></p>
+        <a class="home-language" href="index-zh.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="intro" aria-labelledby="name">
+        <div class="wrap hero">
+          <div class="intro-heading">
+            <p class="field">Robotics &amp; machine learning</p>
+            <h1 id="name">Zhenjiang Li<span lang="zh-CN">黎振江</span></h1>
+          </div>
+          <a class="hiking-portrait" href="assets/hiking.jpg" target="_blank" rel="noopener"
+             aria-label="Open the full hiking photo in a new tab">
+            <img src="assets/profile/hiking.webp"
+                 srcset="assets/profile/hiking-small.webp 300w, assets/profile/hiking-medium.webp 480w, assets/profile/hiking.webp 900w"
+                 sizes="(max-width: 680px) min(39vw, 220px), min(45vw, 450px)"
+                 width="900" height="1201" fetchpriority="high" alt="Zhenjiang Li hiking above a mountain town with two trekking poles." />
+          </a>
+          <div class="intro-body">
+            <p class="intro-title">I study how models use <em>robot tools</em> to&nbsp;observe, act, and decide what comes next.</p>
+            <p class="bio">I lead task planning for <a href="#vlt-planner">VLT</a> at <strong>XPENG Robotics</strong>. I work on post‑training for <a href="#capek">Capek 0.5</a> and help design the architecture of <a href="#hodagent">HODAgent</a>.</p>
+            <p class="personal">Outside the lab, I’m often out hiking.</p>
+            <div class="contact-links">
+              <a href="mailto:zhenjiang1.li@tum.de">
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.4L20.5 6"/></svg>
+                Email
+              </a>
+              <a href="https://github.com/leolee416">
+                <img src="assets/profile/github.svg" width="18" height="18" alt="" />GitHub
+              </a>
+              <a href="cv.html" hreflang="en">
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 2.5h9L20 8v13.5H5zM14 3v5h5M9 12h7m-7 4h5"/></svg>
+                Curriculum vitae <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <a class="hiking-portrait" href="assets/hiking.jpg" target="_blank" rel="noopener"
-              aria-label="Open the full hiking photo in a new tab">
-              <img src="assets/hiking.jpg" width="1280" height="1707" fetchpriority="high"
-                alt="Zhenjiang Li on a hike overlooking a mountain town, holding two trekking poles." />
-            </a>
-            <p class="intro-title">
-              I study how models use <em>robot tools</em><br class="desktop-break" />
-              to observe, act, and decide what comes next.
-            </p>
           </div>
-          <div class="intro-copy">
-            <p>
-              I study how learned model capabilities, agent architectures, and
-              physical embodiment jointly shape intelligent behavior. My research
-              interests center on embodied System 2 and Robot Use Agent (RUA),
-              connecting multimodal learning and reasoning with planning,
-              execution, and feedback from the physical world.
-            </p>
-            <p>
-              My foundation is in robotics, control, and machine learning at the
-              Technical University of Munich. I began with embodied evaluation
-              and spatial-reasoning training, then studied driving policies that
-              learn through closed-loop simulation. At XPENG Robotics, I contribute to
-              Capek model post-training and HODAgent, and lead the VLT task-planning
-              module. These experiences inform how I diagnose failures across
-              learned capabilities, the information available to the model, and
-              physical execution.
-            </p>
-            <p>Outside of robotics, you’ll often find me hiking in the mountains.</p>
-          </div>
-          <div class="contact-links">
-            <a href="mailto:zhenjiang1.li@tum.de"
-              >Email <span aria-hidden="true">↗</span></a
-            ><a href="https://github.com/leolee416"
-              >GitHub <span aria-hidden="true">↗</span></a
-            ><a href="cv.html"
-              >Curriculum vitae <span aria-hidden="true">↗</span></a
-            >
-          </div>
-        </section>
-
-        <section
-          class="section research"
-          id="research"
-          aria-labelledby="research-title"
-        >
+        </div>
+      </section>
+      <div class="wrap content">
+        <section class="section research" id="research" aria-labelledby="research-title">
           <div class="section-heading">
             <h2 id="research-title">Research interests</h2>
+            <p>How does a robot know when to stop walking and reach for a cup? Questions like this guide my work on embodied intelligence.</p>
+            <p>When a robot gets stuck, I replay its decisions. Did it lack a skill, miss a clue, or make the right call and fail to carry it out?</p>
+            <p>I care about reproducible experiments and what they change on a real robot. What can it do now that it couldn’t do before?</p>
           </div>
           <div class="interests">
             <article>
               <h3>Embodied System 2</h3>
-              <p>
-                How can models learn to reason about space, physical state, and
-                action consequences? I study how these capabilities support
-                deliberate planning and how they can be trained and evaluated
-                through embodied tasks.
-              </p>
+              <p>I study how models reason about space and predict what an action will change before a robot commits to a plan.</p>
+              <a href="#capek">State verification in Capek <span aria-hidden="true">↓</span></a>
             </article>
             <article>
               <h3>Robot Use Agent <span class="muted">/ RUA</span></h3>
-              <p>
-                How should learned reasoning interact with robot skills, memory,
-                and feedback? I explore agent architectures that ground decisions
-                in what a robot can perceive and execute, and adapt when actions
-                produce unexpected outcomes.
-              </p>
+              <p>I explore how an agent uses memory, camera views and feedback to choose a robot skill and revise the plan when an action fails.</p>
+              <a href="robot-tool-use.html" hreflang="en">Step through a robot replay <span aria-hidden="true">→</span></a>
             </article>
             <article>
               <h3>Learning through interaction</h3>
-              <p>
-                How can interaction improve both models and agent systems? I
-                explore multimodal post-training and reinforcement learning,
-                using closed-loop evaluation to understand model limitations,
-                system behavior, and transfer to real robots.
-              </p>
+              <p>I use multimodal post-training and reinforcement learning to study which skills transfer from closed-loop simulation to real robots.</p>
+              <a href="writing/embodied-evaluation.html" hreflang="en">Read the evaluation notes <span aria-hidden="true">→</span></a>
             </article>
           </div>
-          <aside class="research-values">
-            <span class="values-label">How I approach research</span>
-            <p>
-              I care about
-              <strong>solid research with real-world impact.</strong> I value
-              careful experiments, reproducible results, and working systems. I
-              want my work to improve what robots can actually do.
-            </p>
-          </aside>
         </section>
 
         <section class="section" id="work" aria-labelledby="work-title">
@@ -157,8 +113,8 @@
           </div>
           <div class="work-list">
             <article class="work-item">
-              <div class="work-meta">XPENG Robotics<span>2026 — present</span></div>
               <div class="work-content">
+                <div class="work-meta">XPENG Robotics<span>2026–present</span></div>
                 <h3 id="vlt-planner">VLT Planner</h3>
                 <p class="work-subtitle">
                   Task-planning module lead · Real-robot iteration
@@ -169,12 +125,6 @@
                   on multi-step tasks, instruction changes during execution, and
                   diagnosing field failures through replay and real-robot testing.
                 </p>
-                <figure class="work-figure keynote-figure">
-                  <a href="assets/work/xpeng-ai-day-systems.jpg" target="_blank" rel="noopener" aria-label="Open the full-size XPENG keynote slide on the vehicle and robot architectures">
-                    <img src="assets/work/xpeng-ai-day-systems.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="He Xiaopeng presents the vehicle and robot architectures side by side. The robot diagram places VLT task planning in System 2, above System 1 navigation and manipulation and System 0 whole-body control." />
-                  </a>
-                  <figcaption>On the robot side of the slide, VLT plans tasks in System 2. System 1 handles navigation and manipulation, and System 0 handles whole-body control. <a href="https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174">XPENG AI Day 2026 ↗</a></figcaption>
-                </figure>
                 <details>
                   <summary>
                     A planning problem &amp; its evaluation <span aria-hidden="true">+</span>
@@ -199,10 +149,18 @@
                   </div>
                 </details>
               </div>
+              <figure class="work-figure keynote-figure">
+                <a href="assets/work/xpeng-ai-day-systems.jpg" target="_blank" rel="noopener" aria-label="Open the full-size XPENG keynote slide on the vehicle and robot architectures">
+                  <img src="assets/profile/xpeng-ai-day-systems.webp"
+                       srcset="assets/profile/xpeng-ai-day-systems-small.webp 640w, assets/profile/xpeng-ai-day-systems.webp 940w"
+                       sizes="(max-width: 800px) 89vw, min(38vw, 470px)" width="940" height="627" loading="lazy" decoding="async" alt="He Xiaopeng presents the vehicle and robot architectures side by side. The robot diagram places VLT task planning in System 2, above System 1 navigation and manipulation and System 0 whole-body control." />
+                </a>
+                <figcaption>On the robot side of the slide, VLT plans tasks in System 2. System 1 handles navigation and manipulation, and System 0 handles whole-body control. <a href="https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174">XPENG AI Day 2026 ↗</a></figcaption>
+              </figure>
             </article>
             <article class="work-item">
-              <div class="work-meta">XPENG Robotics<span>2026 — present</span></div>
               <div class="work-content">
+                <div class="work-meta">XPENG Robotics<span>2026–present</span></div>
                 <h3 id="capek">Capek 0.5</h3>
                 <p class="work-subtitle">
                   Model capabilities · Post-training &amp; consolidation
@@ -214,12 +172,6 @@
                   and contribute to model merging and multi-teacher on-policy
                   distillation (MOPD) to combine specialist capabilities.
                 </p>
-                <figure class="work-figure">
-                  <a href="assets/work/capek-specialist-training.webp" target="_blank" rel="noopener" aria-label="Open the full-size Capek training diagram">
-                    <img src="assets/work/capek-specialist-training.webp" width="1650" height="677" loading="lazy" decoding="async" alt="A base model branches into spatial reasoning, temporal understanding, action guidance, and state verification specialists, then merges into a single policy." />
-                  </a>
-                  <figcaption>Four specialists are merged with TIES, then supervise a single student through on-policy distillation.</figcaption>
-                </figure>
                 <a class="paper-link" href="https://arxiv.org/abs/2608.06756">
                   Capek 0.5 · arXiv <span aria-hidden="true">↗</span>
                 </a>
@@ -246,10 +198,18 @@
                   </div>
                 </details>
               </div>
+              <figure class="work-figure">
+                <a href="assets/work/capek-specialist-training.webp" target="_blank" rel="noopener" aria-label="Open the full-size Capek training diagram">
+                  <img src="assets/profile/capek-specialist-training.webp"
+                       srcset="assets/profile/capek-specialist-training-small.webp 640w, assets/profile/capek-specialist-training.webp 940w"
+                       sizes="(max-width: 800px) 89vw, min(38vw, 470px)" width="940" height="386" loading="lazy" decoding="async" alt="A base model branches into spatial reasoning, temporal understanding, action guidance, and state verification specialists, then merges into a single policy." />
+                </a>
+                <figcaption>Four specialists are merged with TIES, then supervise a single student through on-policy distillation.</figcaption>
+              </figure>
             </article>
             <article class="work-item">
-              <div class="work-meta">XPENG Robotics<span>2026</span></div>
               <div class="work-content">
+                <div class="work-meta">XPENG Robotics<span>2026</span></div>
                 <h3 id="hodagent">HODAgent</h3>
                 <p class="work-subtitle">
                   System 2 architecture · Simulation &amp; real-robot interaction
@@ -261,12 +221,6 @@
                   connecting high-level decisions to observations and action
                   feedback in simulation and on the physical robot.
                 </p>
-                <figure class="work-figure">
-                  <a href="assets/work/hodagent-architecture.webp" target="_blank" rel="noopener" aria-label="Open the full-size HODAgent architecture diagram">
-                    <img src="assets/work/hodagent-architecture.webp" width="1900" height="902" loading="lazy" decoding="async" alt="Text, voice, and robot observations flow through the Env-Interactor, Planner, and Executor. All three use hierarchical memory and connect to either a simulator or a physical robot." />
-                  </a>
-                  <figcaption>The planner prepares the next action while the executor runs the current one. Figure 3 from the HODAgent manuscript.</figcaption>
-                </figure>
                 <a class="paper-link" href="https://arxiv.org/abs/2608.17584">
                   HODAgent · arXiv (withdrawn) <span aria-hidden="true">↗</span>
                 </a>
@@ -290,10 +244,18 @@
                   </div>
                 </details>
               </div>
+              <figure class="work-figure">
+                <a href="assets/work/hodagent-architecture.webp" target="_blank" rel="noopener" aria-label="Open the full-size HODAgent architecture diagram">
+                  <img src="assets/profile/hodagent-architecture.webp"
+                       srcset="assets/profile/hodagent-architecture-small.webp 640w, assets/profile/hodagent-architecture.webp 940w"
+                       sizes="(max-width: 800px) 89vw, min(38vw, 470px)" width="940" height="447" loading="lazy" decoding="async" alt="Text, voice, and robot observations flow through the Env-Interactor, Planner, and Executor. All three use hierarchical memory and connect to either a simulator or a physical robot." />
+                </a>
+                <figcaption>The planner prepares the next action while the executor runs the current one. Figure 3 from the HODAgent manuscript.</figcaption>
+              </figure>
             </article>
             <article class="work-item">
-              <div class="work-meta">TU Munich<span>2025 — 2026</span></div>
               <div class="work-content">
+                <div class="work-meta">TU Munich<span>2025–2026</span></div>
                 <h3 id="opendrivevla">OpenDriveVLA 2.0</h3>
                 <p class="work-subtitle">
                   Driving policy learning · Closed-loop reinforcement learning
@@ -304,12 +266,6 @@
                   action-head replacement, then developed GRPO over action
                   tokens and online RL through interaction with the simulator.
                 </p>
-                <figure class="work-figure">
-                  <a href="assets/work/opendrivevla-action-policy.webp" target="_blank" rel="noopener" aria-label="Open the full-size OpenDriveVLA action-token architecture diagram">
-                    <img src="assets/work/opendrivevla-action-policy.webp" width="1672" height="941" loading="lazy" decoding="async" alt="The original OpenDriveVLA generates waypoint coordinates as text. The modified model predicts discrete motion tokens that a codebook decodes into a driving trajectory." />
-                  </a>
-                  <figcaption>Both policies share the vision and language backbone. In my thesis, I changed the output to motion tokens that decode into an executable trajectory.</figcaption>
-                </figure>
                 <details>
                   <summary>
                     From prediction to interaction <span aria-hidden="true">+</span>
@@ -326,6 +282,14 @@
                   </div>
                 </details>
               </div>
+              <figure class="work-figure">
+                <a href="assets/work/opendrivevla-action-policy.webp" target="_blank" rel="noopener" aria-label="Open the full-size OpenDriveVLA action-token architecture diagram">
+                  <img src="assets/profile/opendrivevla-action-policy.webp"
+                       srcset="assets/profile/opendrivevla-action-policy-small.webp 640w, assets/profile/opendrivevla-action-policy.webp 940w"
+                       sizes="(max-width: 800px) 89vw, min(38vw, 470px)" width="940" height="530" loading="lazy" decoding="async" alt="The original OpenDriveVLA generates waypoint coordinates as text. The modified model predicts discrete motion tokens that a codebook decodes into a driving trajectory." />
+                </a>
+                <figcaption>Both policies share the vision and language backbone. In my thesis, I changed the output to motion tokens that decode into an executable trajectory.</figcaption>
+              </figure>
             </article>
           </div>
           <div class="code-heading" id="repositories">
@@ -436,6 +400,7 @@
             <h2 id="background-title">Background</h2>
             <a href="cv.html">Full CV <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="study">I studied robotics, control and machine learning at TU Munich. My work took me from evaluating spatial reasoning to training driving policies in closed-loop simulation.</p>
           <div class="education-row">
             <div>
               <h3>Technical University of Munich</h3>
@@ -448,24 +413,24 @@
               <h3>Shenzhen University</h3>
               <p>B.Eng. in Mechanical Design, Manufacturing and Automation</p>
             </div>
-            <span>2018 — 2022</span>
+            <span>2018–2022</span>
           </div>
         </section>
         <section class="contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Let's build something that works.</h2>
+          <h2 id="contact-title">Get in touch</h2>
           <p>
-            I'm happy to connect about embodied reasoning, robot agents, and
-            research with practical impact.
+            If you’re working on embodied reasoning or testing agents on real robots, I’d love to hear what you’re finding.
           </p>
           <a href="mailto:zhenjiang1.li@tum.de"
             >zhenjiang1.li@tum.de <span aria-hidden="true">↗</span></a
           >
         </section>
-      </main>
-      <footer>
-        <span>© 2026 Zhenjiang Li</span><span>Updated December 2026</span
-        ><a href="#main">Back to top ↑</a>
-      </footer>
-    </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Zhenjiang Li</span>
+      <span>Updated December 2026</span>
+      <a href="#main">Back to top ↑</a>
+    </footer>
   </body>
 </html>
